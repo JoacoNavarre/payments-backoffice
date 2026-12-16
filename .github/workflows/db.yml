@@ -1,0 +1,27 @@
+name: Database
+
+# Run manually from the Actions tab after adding the DATABASE_URL secret.
+on:
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: Also load the demo data (safe to repeat)
+        type: boolean
+        default: true
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:migrate
+      - if: ${{ inputs.seed }}
+        run: pnpm db:seed
