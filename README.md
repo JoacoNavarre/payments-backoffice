@@ -2,6 +2,8 @@
 
 An internal tool for a payments company: support and ops staff review transactions, issue refunds, manage checkout feature flags and read the audit log. Access depends on the user's role.
 
+**Live demo:** https://payments-backoffice.vercel.app (pick Admin, Operator or Viewer on the sign-in page; no password)
+
 **Stack:** Next.js 16 (App Router, Partial Prerendering, Server Actions, `proxy.ts`) · React 19 · MUI 9 · Drizzle ORM · Postgres (Neon) or embedded PGlite · Zod · jose · Vitest · GitHub Actions · Vercel
 
 <p>
